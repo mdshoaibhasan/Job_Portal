@@ -1,0 +1,22 @@
+{% extends 'base/base.html' %}
+{% block body %}
+
+
+  <div class="form-container">
+    <h2>{{ form_title }}</h2>
+
+    <form method="post" action="" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      
+      {% if user.profile %}
+        <img src="{{user.resume.url}}"  alt="loading...">
+      {% endif %}
+        
+    
+      <button type="submit" class="btn btn-success">{{ btn }}</button>
+    </form>
+  </div>
+
+
+{% endblock %}

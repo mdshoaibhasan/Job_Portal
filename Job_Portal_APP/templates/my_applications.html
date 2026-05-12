@@ -1,0 +1,35 @@
+{% extends 'base/base.html' %}
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3"></div>
+    <div class="col-md-6">
+
+
+  <table class="container table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Company</th>
+        <th scope="col">Position</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in jobs %}
+        <tr>
+          <td scope="row">{{ forloop.counter }}</td>
+          <td>{{ i.job.company }}</td>
+          <td>{{ i.job.position }}</td>
+          <td>{{ i.status }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="col-md-3"></div>
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+
+
+{% extends 'base/base.html' %}
+{% block body %}
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+
+        <div class="card-body">
+          <h3 class="card-title">
+            {{job.title}}
+          </h3>
+
+          <p class="text-muted mb-2">
+            {{job.job_type}} | Salary: {{job.salary}}
+          </p>
+
+          <hr>
+
+          <h5>Job Description</h5>
+          <p>{{job.job_description}}</p>
+
+          <h5>Required Skills</h5>
+          <p>{{job.skills_set}}</p>
+
+          <h5>Deadline</h5>
+          <p class="text-danger">{{job.deadline}}</p>
+
+          
+          {% if request.user.user_type == 'JobSeeker' %}
+            <a href="{% url 'applyJob' job.id %}" class="btn btn-success mt-3">Apply Now</a>
+          {% endif %}
+            {% if request.user.user_type == 'Recruiter' %}
+          <a href="{% url 'deleteJob' job.id %}" class="btn btn-danger mt-3">Delete</a>
+          <a href="{% url 'editJob' job.id %}" class="btn btn-info mt-3">Edit</a>
+          <a href="{% url 'showSeeker' job.id %}" class="btn btn-info mt-3">Show Applicants</a>
+        {% endif %}</div>
+
+        <div class="card-footer text-muted text-center">
+          Posted recently
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+{% endblock body %}
+
+
+
+
+

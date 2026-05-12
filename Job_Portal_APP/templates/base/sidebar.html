@@ -1,0 +1,88 @@
+<div class="d-flex flex-column p-3 text-white bg-dark h-100">
+    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <span class="fs-4">Portal Dashboard</span>
+    </a>
+    <hr>
+    {% comment %} <ul class="nav nav-pills flex-column mb-auto"> {% endcomment %}
+        <ul class="nav nav-pills flex-column mb-auto">
+        
+        {% if request.user.user_type == "Recruiter" %}
+            <!-- Recruiter Links -->
+             <h6 class="text-uppercase text-secondary fw-bold mb-3 small" style="letter-spacing: 1px;">Recruiter Menu</h6>
+    
+    
+
+           <li class="nav-item">
+            <a href="{% url 'dashboard' %}" class="nav-link text-white {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'recruiterprofile' %}" class="nav-link text-white {% if request.resolver_match.url_name == 'recruiterprofile' %}active{% endif %}">
+                <i class="bi bi-person-badge me-2"></i> Recruiter Profile
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'jobpost' %}" class="nav-link text-white {% if request.resolver_match.url_name == 'jobpost' %}active{% endif %}">
+                <i class="bi bi-plus-circle me-2"></i> Post a Job
+            </a>
+        </li>
+        {% if job %}
+        <li class="nav-item">
+            <a href="{% url 'viewjobs' job.id %}" class="nav-link text-white">
+                <i class="bi bi-people me-2 {% if request.resolver_match.url_name == 'applicants' %}active{% endif %}"></i> Manage Candidates
+            </a>
+        </li>
+        {% endif %}
+
+        
+        {% elif request.user.user_type == "JobSeeker" %}
+            <!-- JobSeeker Links -->
+             <h6 class="text-uppercase text-secondary fw-bold mb-3 small" style="letter-spacing: 1px;">Job Seeker Menu</h6>
+            <li class="nav-item">
+                <a href="{% url 'dashboard' %}" class="nav-link text-white {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            </li>
+
+            <li><a href="{% url 'jobseeker' %}" class="nav-link text-white {% if request.resolver_match.url_name == 'jobseeker' %}active{% endif %}">Seeker Profile</a></li>
+            <!-- The Link -->
+<li class="nav-item">
+    <a href="#jobSearchCollapse" 
+       class="nav-link text-white d-flex justify-content-between align-items-center" 
+       data-bs-toggle="collapse" 
+       role="button" 
+       aria-expanded="false">
+        <span><i class="bi bi-search me-2"></i> Browse Jobs</span>
+        <i class="bi bi-chevron-down small"></i>
+    </a>
+</li>
+
+<!-- The Collapsible Input Box -->
+<div class="collapse {% if request.GET.query %}show{% endif %} px-3 mt-2" id="jobSearchCollapse">
+    <form action="" method="GET">
+        <div class="input-group">
+            <input 
+                type="text" 
+                name="query" 
+                class="form-control form-control-sm bg-dark text-white border-secondary" 
+                placeholder="Type job title..." 
+                value="{{ request.GET.query }}">
+            <button class="btn btn-sm btn-primary" type="submit">Go</button>
+        </div>
+    </form>
+</div>
+            <li><a href="{% url 'applications' %}" class="nav-link text-white {% if request.resolver_match.url_name == '' %}active{% endif %}">My Applications</a></li>
+        {% endif %}
+        
+    </ul>
+    <hr>
+    <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+            <strong>{{ request.user.username }}</strong>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'logout' %}">Sign out</a></li>
+        </ul>
+    </div>
+</div>
