@@ -119,3 +119,4 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 AUTH_USER_MODEL = 'Job_Portal_APP.CustomUserModel'
+LOGIN_URL = 'login'

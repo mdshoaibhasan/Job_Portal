@@ -24,7 +24,7 @@ class RecruiterProfileModel(models.Model):
     porfile = models.FileField(upload_to='media/profile', null=True)
 
     def __str__(self):
-        return self.name
+        return self.name or str(self.user)
     
 class JobSeekerProfileModel(models.Model):
     user = models.OneToOneField(CustomUserModel, on_delete=models.CASCADE, max_length=50, null=True)
@@ -35,7 +35,7 @@ class JobSeekerProfileModel(models.Model):
     resume = models.FileField(null=True)
 
     def __str__(self):
-        return self.name
+        return self.name or str(self.user)
     
 class JobPostModel(models.Model):
     user= models.ForeignKey(CustomUserModel, on_delete=models.CASCADE, null=True)
@@ -49,7 +49,7 @@ class JobPostModel(models.Model):
     category = models.CharField(max_length=50, null=True)
 
     def __str__(self):
-        return self.title
+        return self.title or "Job"
     
     
 class ApplyJobModel(models.Model):
